@@ -1,164 +1,294 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-        <link rel="stylesheet" type="text/css" href="style.css">
-        <title>Siddhartha Verma</title>
-        <script>
-            if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-                window.location.href = "https://sidver312.github.io/mobile-view";
-            }
-        </script>
-    </head>
-    <body>
-        <div id="nav" class="nav">
-            <p class="topbar-title" id="windowopen" >GravGenOS</p>
-            <div class="gravcontainer">
-                <a class="grav" href="https://sidverma.tech/mobile-view">Switch to regular view</a>
-            </div>
-            <p class="topbar-time" id="timeElement">Time</p>
-        </div>
-        <div class="desktopApps" id="desktopApps">
-            <div id="icon" style="text-align: center; padding: 16px; filter: drop-shadow(0 0 3px black); width: fit-content;">
-                <img src="assets/diary.png" alt="" >
-                <p style="margin: 0px; color: #fff;">Notes</p>
-            </div>
-            <div id="filesicon" style="text-align: center; padding: 16px; filter: drop-shadow(0 0 3px black); width: fit-content; ">
-                <img src="assets/fileicon_prev_ui.png" alt="">
-                <p style="margin: 0px; color: #fff;">Files</p>
-            </div>
-            <div id="resumeicon" style="text-align: center; padding: 16px; filter: drop-shadow(0 0 3px black); width: fit-content; ">
-                <img src="assets/res.png" alt="">
-                <p style="margin: 0px; color: #fff;">Download Resumé</p>
-            </div>
-        </div>
-        <div class="window" id="window">
-            <div class="windowheader" id="windowheader">
-                <div style="width: 16px; margin-left: 6px; height: 16px;"></div>
-                <p style="margin: 0px; color: #fff; font-weight: 500;">Welcome</p>
-                <div class="windowclose" id="windowclose">
-                    <p>X</p>
-                </div>
-            </div>
-            <div class="windowcontent">
-                <img style="width: 64px; height: 64px; border-radius: 64px; object-fit: cover;" src="assets/pfp.jpg" />
-                <h1 style="margin: 4px;">GravGenOS (Web Edition)</h1>
-                <p>Welcome to GravGenOS! A glorious feature limited look into answering - What makes Siddhartha Verma's genius generate gravity? </p>
-                <p>Head over to the notes app learn more about me! (and if I have started it yet then you might also see my blog there)
-                </br>
-                </br>Interested in my projects? Head over to the File Explorer!
-                </p>
-                <p>OSes not your thing? Click the middle button on the navbar to go the regular looking website.</p>
-            </div>
-        </div>
-        <div class="window" id="notes" style="display: none;">
-            <div class="windowheader" id="windowheader">
-                <div style="width: 16px; margin-left: 6px; height: 16px;"></div>
-                <p style="margin: 0px; color: #fff; font-weight: 500;">Notes</p>
-                <div class="windowclose" id="notesclose">
-                    <p>X</p>
-                </div>
-            </div>
-            <div class="windowcontent" style="background-color: #fff;
-            margin: 6px;
-            border-radius: 12px;
-            padding: 12px;
-            width: 520px;">
-                <div class="contentrow" style="display: flex; flex-direction: row;">
-                    <div class="sidebar" id="sidebar" style="background-color: #F9F9F9; width: 520px; margin-right: 16px; padding: 16px; border-radius: 16px;">
-                    </div>
-                    <div class="main" id="notescontent"style="overflow-y: scroll;">
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="window" id="files" style="display: none;">
-            <div class="windowheader" id="windowheader">
-                <div style="width: 16px; margin-left: 6px; height: 16px;"></div>
-                <p style="margin: 0px; color: #fff; font-weight: 500;">File Explorer</p>
-                <div class="windowclose" id="filesclose">
-                    <p>X</p>
-                </div>
-            </div>
-            <div class="windowcontent" style="background-color: #fff;
-            margin: 6px;
-            border-radius: 12px;
-            padding: 12px;
-            width: 520px;">
-                <div class="filebar" style="background-color: #F9F9F9; width: 510px; margin-right: 10px; padding: 4px; border-radius: 16px; display: flex; flex-direction: row;">
-                    <img src="/assets/back.png" alt="" style="width: 16px; height: 16px; margin-top: 12px; margin-right: 12px; margin-left: 26px;">
-                    <img src="/assets/next.png" alt="" style="width: 16px; height: 16px; margin-top: 12px; margin-right: 72px;">
-                    <p style="font-weight: bold; font-family: monospace; font-size: 13px; margin-left: 20px;" >/home/projects/repositories</p>
-                </div>
-                <div class="wrapper" style="display: flex; flex-direction: row;">
-                    <div class="filesidebar" style="background-color: #F9F9F9; width: fit-content; margin-right: 16px; padding: 16px; border-radius: 16px; margin-top: 10px;">
-                        <p>Home</p>
-                        <p>Documents</p>
-                        <p>Photos</p>
-                        <p>Music</p>
-                    </div>
-                    <div class="repos" style="display: flex; flex-direction: column; justify-content: space-between; margin-top: 16px; margin-left: 10px;">
-                        <div class="reporow" style="display: flex; flex-direction: row; justify-content: space-evenly; margin-bottom: 10px;">
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/GravGenOS" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">GravGenOS</p>
-                                </a>
-                            </div>
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/FigaroCoin-Sepolia" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">FigaroCoin</p>
-                                </a>
-                            </div>
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/VisionHandTracking" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">HandTracking</p>
-                                </a>
-                            </div>
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/Py_Blockchain" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">PyBlockchain</p>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="reporow" style="display: flex; flex-direction: row; justify-content: space-evenly;">
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/whatcord" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">Whatcord</p>
-                                </a>
-                            </div>
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/SVWord" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">SVWord</p>
-                                </a>
-                            </div>
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/SVBrowser" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">SVBrowser</p>
-                                </a>
-                            </div>
-                            <div class="repo">
-                                <a href="https://github.com/SidVer312/Xino-x86-Benchmarker" target="_blank" style="text-decoration: none; color: black;">
-                                    <img style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover;" src="assets/repos.png" />
-                                    <p style="margin: 0px;">x86-Benchmarker</p>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <script src="script.js"></script>
-    </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siddhartha Verma — Aerodynamics &amp; Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070b;--ink:#e9eef5;--mute:#8d99ab;--a:#ff5a1f;--b:#2de2e6;--card:rgba(14,19,29,.42);--line:rgba(255,255,255,.14);--mx:0;--my:0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#gl{position:absolute;inset:0;width:100%;height:100%;border-radius:26px}
+.orb{position:fixed;z-index:0;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.22;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:42vw;height:42vw;left:-10vw;top:10vh;background:var(--a)}
+.o2{width:36vw;height:36vw;right:-8vw;bottom:0;background:var(--b);animation-delay:-6s}
+@keyframes fl{to{transform:translate3d(6vw,-6vh,0) scale(1.15)}}
+.vig{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(5,7,11,.7))}
+.bar{position:fixed;left:0;top:0;height:2px;width:0;z-index:7;background:linear-gradient(90deg,var(--a),var(--b))}
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(92vw,760px);z-index:6;display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 26px;border-radius:999px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 18px 50px -18px rgba(0,0,0,.85);font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+nav a{color:var(--mute);text-decoration:none;margin-left:22px;transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav .logo{color:var(--ink);margin:0}
+nav a.cta{color:#05070b;background:var(--a);padding:10px 18px;border-radius:999px;margin-left:18px}
+.hud{position:absolute;left:18px;bottom:18px;transform:translateZ(50px);padding:10px 20px;border-radius:999px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);font:500 11px/1.6 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.hud b{color:var(--ink);font-weight:500}
+.hud i{color:var(--a);font-style:normal}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:14vh 5vw}
+section.r{justify-content:flex-end}
+.pop{--rx:calc(var(--my)*2deg);--ry:calc(var(--mx)*-2.5deg);transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:opacity 1s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.pop.reveal{opacity:0;transform:perspective(1000px) rotateX(24deg) translate3d(0,80px,-220px)}
+.pop.reveal.in{opacity:1;transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry))}
+.hero{max-width:680px;--rx:calc(var(--my)*5deg);--ry:calc(var(--mx)*-7deg)}
+.hero .tag{transform:translateZ(60px)}.hero h1{transform:translateZ(110px)}.hero .lead{transform:translateZ(50px)}.hero .cue{transform:translateZ(20px)}
+.slab{position:relative;max-width:540px;width:100%;padding:36px 38px}
+.slab.wide{max-width:980px}
+.slab::before{content:'';position:absolute;inset:0;border-radius:44px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 60px 100px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.16)}
+.slab>*{transform:translateZ(38px)}
+.stack,.repos{transform-style:preserve-3d}
+.tag{font:500 12px 'JetBrains Mono',monospace;color:var(--b);letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+h1{font:700 clamp(46px,10vw,136px)/.88 'Space Grotesk',sans-serif;letter-spacing:-.045em;margin:0 0 26px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.55))}
+h1 span{display:block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 clamp(30px,4.2vw,54px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:0 0 20px}
+p{color:#c4ccd8;margin:0 0 14px}
+.lead{font-size:clamp(17px,1.6vw,21px);max-width:480px}
+.cue{margin-top:34px;font:500 11px/1.8 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.glass{position:relative;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:26px;padding:20px 24px;box-shadow:0 26px 50px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14)}
+.tl{--tz:34px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz));transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.tl:hover{--tz:60px;border-color:var(--b);box-shadow:0 40px 60px -24px rgba(0,0,0,.9),0 0 36px -10px var(--b)}
+.stack{display:grid;gap:14px;margin-top:22px}
+.item small{font:500 11px 'JetBrains Mono',monospace;color:var(--a);letter-spacing:.12em;text-transform:uppercase}
+.item h3{margin:4px 0 4px;font-size:19px;letter-spacing:-.01em}
+.item p{margin:0;font-size:14px;color:var(--mute)}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:24px}
+.repos a{color:inherit;text-decoration:none}
+.repos small{font:500 11px 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.repos h3{margin:6px 0 0;font-size:18px}
+.btn{display:inline-block;margin:8px 10px 0 0;padding:14px 26px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.05);transition:background .3s,color .3s,border-color .3s}
+.btn:hover,.btn.pri{background:var(--a);border-color:var(--a);color:#05070b}
+.btn.pri:hover{background:var(--b);border-color:var(--b)}
+footer{position:relative;z-index:2;padding:0 5vw calc(70px + env(safe-area-inset-bottom,0px));font:400 11px 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.1em;text-align:right;text-transform:uppercase}
+@media(max-width:700px){nav .links a:not(.cta){display:none}section,section.r{justify-content:flex-start;align-items:flex-end;padding-bottom:12vh}.slab{padding:28px 26px}.hud{left:10px;bottom:10px;padding:8px 14px;font-size:10px}footer{text-align:left}}
+@media(prefers-reduced-motion:reduce){.pop,.tl{transition:none}html{scroll-behavior:auto}.orb{animation:none}}
+.stage{position:fixed;inset:0;z-index:0;display:grid;place-items:center;perspective:1800px;padding:calc(env(safe-area-inset-top,0px) + 84px) 3.5vw calc(env(safe-area-inset-bottom,0px) + 26px)}
+.screen{position:relative;width:100%;max-width:1500px;height:100%;padding:12px;border-radius:38px;background:linear-gradient(160deg,#1c2432,#0a0e15 55%);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 1px #000,0 70px 120px -30px rgba(0,0,0,.95),0 0 140px -30px rgba(45,226,230,.3),0 50px 160px -70px var(--a);transform-style:preserve-3d;transform:rotateX(calc(var(--my)*-3deg)) rotateY(calc(var(--mx)*4deg + (var(--sp,0) - .5)*-9deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.display{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.glare{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(115deg,rgba(255,255,255,.08),transparent 38%)}
+.tb{position:absolute;left:14px;right:14px;top:14px;transform:translateZ(40px);display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(8,12,18,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--mute);white-space:nowrap;overflow:hidden}
+.tb i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}
+.tb span{margin-left:10px;overflow:hidden;text-overflow:ellipsis}.tb em{margin-left:auto;font-style:normal;color:var(--b)}.tb b{color:var(--ink);font-weight:500}
+.cbar{position:absolute;right:20px;top:84px;height:34%;transform:translateZ(60px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;font:500 10px 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.08em}
+.cbar div{flex:1;width:14px;border-radius:9px;background:linear-gradient(var(--a),var(--b));box-shadow:0 0 24px -4px var(--a),0 0 0 1px var(--line)}
+@media(max-width:700px){.stage{padding-top:calc(env(safe-area-inset-top,0px) + 76px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}.screen{padding:8px;border-radius:28px}.cbar{display:none}.tb span{display:none}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="stage"><div class="screen"><div class="display">
+  <canvas id="gl"></canvas><div class="vig"></div><div class="glare"></div>
+  <div class="tb"><i></i><i></i><i></i><span>rear_wing_study.sim · Scalar: relative velocity</span><em>● LIVE · t = <b id="tm">0.0</b> s</em></div>
+  <div class="cbar"><b>2.2 U∞</b><div></div><b>≤ 0.9</b></div>
+  <div class="hud">Sec <b id="sec">01/05</b> · Δα <b id="al">0.0°</b> · Downforce idx <b id="cl">0.00</b> · U<sub>∞</sub> <i>22 m/s</i></div>
+</div></div></div>
+<div class="bar"></div>
+<nav><a class="logo" href="#top">S. Verma</a><div class="links"><a href="#about">About</a><a href="#racing">Racing</a><a href="#code">Code</a><a class="cta" href="#contact">Contact</a></div></nav>
 
+<main>
+<section id="top">
+  <div class="hero pop reveal">
+    <p class="tag">Aerodynamics · Motorsport · Code</p>
+    <h1>Siddhartha<span>Verma</span></h1>
+    <p class="lead">Third-year mechanical engineering student at VIT Vellore. I lead aerodynamics for a Formula Student team, and I’m building toward F1.</p>
+    <p class="cue">↓ Scroll to fly through the flow<br>Move your cursor to tilt the rear wing</p>
+  </div>
+</section>
+
+<section id="about" class="r">
+  <div class="slab pop reveal" data-tilt="5">
+    <p class="tag">01 · About</p>
+    <h2>Air is the part of the car you can’t see.</h2>
+    <p>I’m studying Mechanical Engineering at VIT Vellore with a minor in Computer Science: one foot in the physics of airflow, one in the code that lets me explore it.</p>
+    <p>From a browser-based operating system to a token on the Sepolia testnet, I’ve always built things just to see how they work. Now I’m pointing that curiosity at downforce.</p>
+    <p>The long-term goal is simple: aerodynamics in Formula 1.</p>
+  </div>
+</section>
+
+<section id="racing">
+  <div class="slab pop reveal" data-tilt="5">
+    <p class="tag">02 · On track</p>
+    <h2>Downforce, on and off the circuit.</h2>
+    <div class="stack">
+      <div class="glass item tl" data-tilt="12"><small>CMO and Aero Lead</small><h3>Team Ojas Racing</h3><p>Formula Student Electric. Racecar design with CFD validation, plus EV powertrain cooling.</p></div>
+      <div class="glass item tl" data-tilt="12"><small>Pit crew</small><h3>Shaw to Win Racing</h3><p>Dubai Sodhi World Series (SWS).</p></div>
+      <div class="glass item tl" data-tilt="12"><small>Research</small><h3>Automotive Research Centre, VIT</h3><p>An autonomous ground vehicle for payload delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="code" class="r">
+  <div class="slab wide pop reveal" data-tilt="3">
+    <p class="tag">03 · Code</p>
+    <h2>Software, on the side.</h2>
+    <p class="lead">Everything lives on GitHub, including GravGenOS, the web OS that used to be this site.</p>
+    <div class="repos">
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/GravGenOS"><small>Web OS</small><h3>GravGenOS</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/FigaroCoin-Sepolia"><small>Crypto · Sepolia</small><h3>FigaroCoin</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/VisionHandTracking"><small>Computer vision</small><h3>HandTracking</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/Py_Blockchain"><small>Python</small><h3>PyBlockchain</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/whatcord"><small>Repository</small><h3>Whatcord</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/SVWord"><small>Repository</small><h3>SVWord</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/SVBrowser"><small>Repository</small><h3>SVBrowser</h3></a>
+      <a class="glass tl" data-tilt="16" href="https://github.com/SidVer312/Xino-x86-Benchmarker"><small>Benchmarking</small><h3>x86-Benchmarker</h3></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="slab pop reveal" data-tilt="5">
+    <p class="tag">04 · Contact</p>
+    <h2>Let’s talk aero.</h2>
+    <p class="lead">Open to conversations about motorsport, aerodynamics and engineering.</p>
+    <a class="btn pri" href="mailto:siddharthaverma312@gmail.com">Email me</a>
+    <!-- TODO: replace YOUR_RESUME_LINK_HERE with your résumé URL -->
+    <a class="btn" href="">Résumé ↗</a>
+    <a class="btn" href="https://github.com/SidVer312">GitHub ↗</a>
+    <p class="cue">siddharthaverma312@gmail.com</p>
+  </div>
+</section>
+</main>
+<footer>© 2026 Siddhartha Verma · Built with three.js</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+let sp=0,mx=0,my=0,hasPtr=false;
+const bar=document.querySelector('.bar'),NAMES=5;
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;sp=h>0?Math.min(1,Math.max(0,scrollY/h)):0;bar.style.width=(sp*100)+'%';document.documentElement.style.setProperty('--sp',sp.toFixed(3));$('sec').textContent='0'+(Math.round(sp*(NAMES-1))+1)+'/05'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('pointermove',e=>{hasPtr=true;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;const st=document.documentElement.style;st.setProperty('--mx',mx.toFixed(3));st.setProperty('--my',my.toFixed(3))},{passive:true});
+document.querySelectorAll('[data-tilt]').forEach(el=>{const k=+el.dataset.tilt;
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(x*k)+'deg');el.style.setProperty('--rx',(-y*k)+'deg')});
+  el.addEventListener('pointerleave',()=>{el.style.removeProperty('--ry');el.style.removeProperty('--rx')})});
+
+
+
+try{
+const cv=$('gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x05070b,.03);
+const C=new THREE.PerspectiveCamera(58,1,.1,120);
+const bx=cv.parentElement,rs=()=>{const w=bx.clientWidth||innerWidth,h=bx.clientHeight||innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};rs();new ResizeObserver(rs).observe(bx);
+const mob=()=>innerWidth<700;
+
+S.add(new THREE.AmbientLight(0x6688aa,.7));
+const L1=new THREE.PointLight(0xff5a1f,2.6,45);L1.position.set(-4,6,6);S.add(L1);
+const L2=new THREE.PointLight(0x2de2e6,2.4,45);L2.position.set(6,-2,-5);S.add(L2);
+
+// rear wing: three stacked elements; flow solved per element and superposed
+const SP=8,Sc=1.3,OX=.3,OY=.8,D=Math.PI/180;
+const EL=[[0,0,1.5,.15,8,.55],[.95,.7,1,.12,24,.5],[1.55,1.38,.75,.1,38,.45]].map(([x,y,a,b,deg,g])=>({cx:(x-OX)*Sc,cy:(y-OY)*Sc,a:a*Sc,K:a/b,c:Math.cos(deg*D),s:Math.sin(deg*D),r:deg*D,g:g*a*Sc,b:b*Sc}));
+const body=new THREE.Group();S.add(body);
+const mat=new THREE.MeshStandardMaterial({color:0x10151d,metalness:.9,roughness:.28});
+const rm=new THREE.LineBasicMaterial({color:0x2de2e6,transparent:true,opacity:.4});
+EL.forEach(e=>{
+  const sh=new THREE.Shape();sh.absellipse(0,0,e.a,e.b,0,Math.PI*2,false,0);
+  const g=new THREE.ExtrudeGeometry(sh,{depth:SP,bevelEnabled:false,curveSegments:64});g.translate(0,0,-SP/2);
+  const grp=new THREE.Group();grp.position.set(e.cx,e.cy,0);grp.rotation.z=e.r;grp.add(new THREE.Mesh(g,mat));
+  const pts=sh.getPoints(64);
+  for(let k=0;k<=8;k++){const lg=new THREE.BufferGeometry().setFromPoints(pts);lg.translate(0,0,-SP/2+k*SP/8);grp.add(new THREE.LineLoop(lg,rm))}
+  body.add(grp);
+});
+// rounded, translucent endplates (no sharp corners) so the profile and flow stay visible side-on
+const xl=-2.75,xr=2.8,yb=-1.65,yt=1.85;
+const ep=new THREE.Shape();
+ep.moveTo(xl+.55,yb);
+ep.bezierCurveTo(xl+2,yb-.08,xr-1.4,yb+.04,xr-.3,yb+.42);
+ep.quadraticCurveTo(xr,yb+.6,xr,yb+1.2);
+ep.bezierCurveTo(xr+.14,yb+1.9,xr+.14,yt-1,xr,yt-.5);
+ep.quadraticCurveTo(xr,yt,xr-.5,yt);
+ep.bezierCurveTo(xr-1.7,yt,xl+2.3,yt-.25,xl+1,yt-.95);
+ep.bezierCurveTo(xl+.25,yt-1.35,xl-.05,yb+1.7,xl,yb+.8);
+ep.quadraticCurveTo(xl+.02,yb,xl+.55,yb);
+const epg=new THREE.ExtrudeGeometry(ep,{depth:.06,bevelEnabled:true,bevelThickness:.04,bevelSize:.05,bevelSegments:4,curveSegments:28});epg.translate(0,0,-.03);
+const epm=new THREE.MeshStandardMaterial({color:0xff5a1f,emissive:0x40120a,metalness:.3,roughness:.35,transparent:true,opacity:.2,depthWrite:false});
+const eo=new THREE.LineBasicMaterial({color:0xff6a2f,transparent:true,opacity:.9}),eop=ep.getPoints(48);
+[-1,1].forEach(s=>{const z=s*(SP/2+.05);
+  const m=new THREE.Mesh(epg,epm);m.position.z=z;body.add(m);
+  const l=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(eop),eo);l.position.z=z+s*.1;body.add(l)});
+const pyl=new THREE.Mesh(new THREE.CylinderGeometry(.2,.32,2.4,40),mat);pyl.position.set(-.4,-2.4,0);S.add(pyl);
+
+const grid=new THREE.GridHelper(70,70,0x2de2e6,0x1b2533);grid.position.y=-3.6;grid.material.transparent=true;grid.material.opacity=.2;S.add(grid);
+const rmat=new THREE.LineBasicMaterial({color:0x2de2e6,transparent:true,opacity:.35});
+[3.2,5,7.5,11].forEach(r=>{const v=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;v.push(new THREE.Vector3(Math.cos(a)*r,-3.59,Math.sin(a)*r))}S.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(v),rmat))});
+
+// soft round sprite + foreground bokeh orbs for depth
+const tc=document.createElement('canvas');tc.width=tc.height=64;
+const tg=tc.getContext('2d'),gr=tg.createRadialGradient(32,32,0,32,32,32);
+gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');
+tg.fillStyle=gr;tg.fillRect(0,0,64,64);const tex=new THREE.CanvasTexture(tc);
+const BK=36,bp=new Float32Array(BK*3),bc=new Float32Array(BK*3);
+for(let i=0;i<BK;i++){bp[i*3]=(Math.random()-.5)*34;bp[i*3+1]=(Math.random()-.3)*11;bp[i*3+2]=(Math.random()-.5)*26;const o=i%2;bc[i*3]=o?1:.18;bc[i*3+1]=o?.35:.89;bc[i*3+2]=o?.12:.9}
+const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));bg.setAttribute('color',new THREE.BufferAttribute(bc,3));
+S.add(new THREE.Points(bg,new THREE.PointsMaterial({size:1.6,map:tex,vertexColors:true,transparent:true,opacity:.1,blending:THREE.AdditiveBlending,depthWrite:false})));
+
+// airflow particles advected through the superposed element flow fields
+const N=mob()?2400:4600,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+const spawn=(i,first)=>{pos[i*3]=first?(Math.random()-.5)*30:-15;pos[i*3+1]=(Math.random()-.5)*6.4;pos[i*3+2]=(Math.random()-.5)*SP*.96};
+for(let i=0;i<N;i++)spawn(i,true);
+const pg=new THREE.BufferGeometry();
+pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+S.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.16,map:tex,vertexColors:true,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false})));
+const cool=[.18,.89,.9],hot=[1,.35,.12];
+const lp=new Float32Array(N*6),lc=new Float32Array(N*6),lgm=new THREE.BufferGeometry();
+lgm.setAttribute('position',new THREE.BufferAttribute(lp,3));lgm.setAttribute('color',new THREE.BufferAttribute(lc,3));
+const ls=new THREE.LineSegments(lgm,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));ls.frustumCulled=false;S.add(ls);
+
+const P=new THREE.CatmullRomCurve3([[2,1.6,12],[-9,3,7.5],[0,11.5,3],[8.5,.5,6.5],[0,.2,15]].map(a=>new THREE.Vector3(a[0],a[1],a[2])));
+const tx=[-2.6,2.6,-2.4,0,-2.6];
+const T=()=>new THREE.CatmullRomCurve3(tx.map(x=>new THREE.Vector3(mob()?0:x,0,0)));
+let TC=T();addEventListener('resize',()=>{TC=T()});
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,U=calm?1.5:6;
+let cp=0,al=0,px=0,py=0,tm=0,last=performance.now();
+function frame(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;const t=now/1000;
+  cp+=(sp-cp)*(1-Math.pow(.002,dt));
+  const target=(hasPtr?-my*.3:0)+.06*Math.sin(t*.6);
+  al+=(target-al)*(1-Math.pow(.01,dt));
+  const c=Math.cos(al),s=Math.sin(al);
+  body.rotation.z=al;
+  px+=(mx*.9-px)*.05;py+=(-my*.6-py)*.05;
+  C.position.copy(P.getPoint(cp));C.position.x+=px;C.position.y+=py;
+  C.lookAt(TC.getPoint(cp));
+  for(let i=0;i<N;i++){
+    const x0=pos[i*3],y0=pos[i*3+1];
+    let X=x0*c+y0*s,Y=-x0*s+y0*c,vx=.25,vy=0;
+    for(let j=0;j<3;j++){
+      const e=EL[j],Ra=e.a*e.a;
+      const dx=X-e.cx,dy=Y-e.cy;
+      let lx=dx*e.c+dy*e.s,ly=-dx*e.s+dy*e.c,q=ly*e.K,r2=lx*lx+q*q;
+      if(r2<Ra*1.06){const f=Math.sqrt(Ra*1.06/Math.max(r2,1e-4));lx*=f;q*=f;r2=lx*lx+q*q;ly=q/e.K;X=e.cx+lx*e.c-ly*e.s;Y=e.cy+lx*e.s+ly*e.c}
+      const r4=r2*r2,u=-Ra*(lx*lx-q*q)/r4-e.g*q/r2,pv=(-Ra*2*lx*q/r4+e.g*lx/r2)/e.K;
+      vx+=u*e.c-pv*e.s;vy+=u*e.s+pv*e.c;
+    }
+    vx+=1;
+    const wx=vx*c-vy*s,wy=vx*s+vy*c;
+    const x=X*c-Y*s+wx*U*dt,y=X*s+Y*c+wy*U*dt;
+    pos[i*3]=x;pos[i*3+1]=y;
+    if(x>15||Math.abs(y)>3.5){spawn(i,false);continue}
+    const spd=Math.hypot(vx,vy),m=Math.min(1,Math.max(0,(spd-.9)/1.3)),b=.7+.3*Math.min(1,spd);
+    col[i*3]=(cool[0]*(1-m)+hot[0]*m)*b;col[i*3+1]=(cool[1]*(1-m)+hot[1]*m)*b;col[i*3+2]=(cool[2]*(1-m)+hot[2]*m)*b;
+    const z=pos[i*3+2],k=i*6,L=.07*U;
+    lp[k]=x;lp[k+1]=y;lp[k+2]=z;lp[k+3]=x-wx*L;lp[k+4]=y-wy*L;lp[k+5]=z;
+    lc[k]=col[i*3];lc[k+1]=col[i*3+1];lc[k+2]=col[i*3+2];
+  }
+  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;lgm.attributes.position.needsUpdate=true;lgm.attributes.color.needsUpdate=true;if(t-tm>.1){tm=t;$('tm').textContent=t.toFixed(1)}
+  $('al').textContent=(al*57.3).toFixed(1)+'°';$('cl').textContent=(2*Math.PI*(.3+al)).toFixed(2);
+  R.render(S,C);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}catch(e){document.body.style.background='radial-gradient(ellipse at 70% 30%,#14323a,#05070b 60%)'}
+})();
+</script>
+</body>
 </html>
